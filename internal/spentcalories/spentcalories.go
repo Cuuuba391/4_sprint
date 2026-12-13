@@ -28,11 +28,19 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	if err != nil {
 		return 0, "", 0, fmt.Errorf("invalid steps value: %w", err)
 	}
+	if steps <= 0 {
+		return 0, "", 0, fmt.Errorf("invalid steps value: %d", steps)
+	}
+
 	moveType := s[1]
 	duration, err := time.ParseDuration(s[2])
 	if err != nil {
 		return 0, "", 0, fmt.Errorf("invalid time value: %w", err)
 	}
+	if duration <= 0 {
+		return 0, "", 0, fmt.Errorf("invalid duration value: %v", duration)
+	}
+
 	return steps, moveType, duration, nil
 
 }
