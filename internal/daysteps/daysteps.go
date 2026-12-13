@@ -27,7 +27,9 @@ func parsePackage(data string) (int, time.Duration, error) {
 	if err != nil {
 		return 0, 0, fmt.Errorf("invalid steps value: %w", err)
 	}
-
+	if steps <= 0 {
+		return 0, 0, fmt.Errorf("invalid steps value: %d", steps)
+	}
 	duration, err := time.ParseDuration(s[1])
 	if err != nil {
 		return 0, 0, fmt.Errorf("invalid duration value: %w", err)
