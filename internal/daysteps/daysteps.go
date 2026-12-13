@@ -30,7 +30,10 @@ func parsePackage(data string) (int, time.Duration, error) {
 
 	duration, err := time.ParseDuration(s[1])
 	if err != nil {
-		return 0, 0, fmt.Errorf("invalid time value: %w", err)
+		return 0, 0, fmt.Errorf("invalid duration value: %w", err)
+	}
+	if duration <= 0 {
+		return 0, 0, fmt.Errorf("invalid duration value: %v", duration)
 	}
 	return steps, duration, nil
 
@@ -52,6 +55,6 @@ func DayActionInfo(data string, weight, height float64) string {
 		fmt.Println(err)
 		return ""
 	}
-	svodka := fmt.Sprintf("Количество шагов: %d.\n Дистанция составила %.2f км.\n Вы сожгли %.2f ккал.", steps, distance, calories)
+	svodka := fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", steps, distance, calories)
 	return svodka
 }
